@@ -3,7 +3,7 @@ window.PROGRAM_CONFIG = {
   driveUrl: "https://drive.google.com/drive/folders/1zfy4y7aTFPNM3Yr09RlfLzzipcFow7p1",
   guardrail: "Peer support only — not legal representation. Centipede prepares factual letters to defense counsel and helps with logistics and court navigation. Case information is confidential client information.",
   users: [
-    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "a0352d5f19ef4e95fca276f013a538efd0a074587637606c25b5768f733f7578" },
+    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "6d3a00e241d273d4d2913eea10a29ff94b81c2226cf0c8c52b452b1935ac0d40" },
     { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "9eb7cc05173e7465ab8971643286057d0d909b6272f26d9ae82a5fafa68d9855" },
     { username: "jarvis", name: "Jarvis", role: "Board Officer — Record Keeper", admin: false, tempPasswordSha256: "be7797464911240005bd88a9eca851f383a73980c333b50ac5ead87f7dbbb1d5" },
     { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "ed7b4fb9eab7adddc48880343cf45c3b5504db46064f7551a03d5f745e677a4c" },

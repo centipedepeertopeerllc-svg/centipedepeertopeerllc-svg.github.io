@@ -3,7 +3,7 @@ window.PROGRAM_CONFIG = {
   driveUrl: "https://drive.google.com/drive/folders/14rc4_JKVfaCNeceR8d02rkW9FqB6s_hF",
   guardrail: "Peer support only — Women Helping Women is non-clinical peer support: we listen, believe, encourage, and connect women to resources and to each other. We never investigate, never counsel or diagnose, never contact an alleged abuser, and never write down a safe address or a place a woman is hiding. A woman's information is shared only on her signed release or a judge-signed court order. If anyone is in danger right now, call 911.",
   users: [
-    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "a0352d5f19ef4e95fca276f013a538efd0a074587637606c25b5768f733f7578" },
+    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "6d3a00e241d273d4d2913eea10a29ff94b81c2226cf0c8c52b452b1935ac0d40" },
     { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "9eb7cc05173e7465ab8971643286057d0d909b6272f26d9ae82a5fafa68d9855" },
     { username: "tom.clark", name: "Thomas Leo Clark III", role: "Certified Peer Support Specialist", admin: false, tempPasswordSha256: "ed7b4fb9eab7adddc48880343cf45c3b5504db46064f7551a03d5f745e677a4c" },
     { username: "jarvis", name: "Jarvis", role: "Board Officer — Record Keeper", admin: false, tempPasswordSha256: "be7797464911240005bd88a9eca851f383a73980c333b50ac5ead87f7dbbb1d5" },
