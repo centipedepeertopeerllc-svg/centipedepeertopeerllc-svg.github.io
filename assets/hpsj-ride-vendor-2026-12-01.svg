@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Illustration of a car on a road, ready to give a ride across town">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#173d33"/>
+      <stop offset="1" stop-color="#0d2921"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="985" cy="138" r="56" fill="#dfc166"/>
+  <path d="M0 392 Q 200 330 430 378 T 860 372 T 1200 384 V 630 H 0 Z" fill="#0d2921" opacity="0.55"/>
+  <path d="M600 250 C 600 300 566 322 566 362" fill="none" stroke="#dfc166" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <path d="M600 92 c-36 0-60 25-60 58 c0 42 60 96 60 96 s60-54 60-96 c0-33-24-58-60-58 z" fill="#dfc166"/>
+  <circle cx="600" cy="150" r="25" fill="#173d33"/>
+  <rect x="0" y="472" width="1200" height="88" fill="#10231c"/>
+  <g fill="#dfc166">
+    <rect x="60" y="508" width="110" height="9" rx="4"/>
+    <rect x="290" y="508" width="110" height="9" rx="4"/>
+    <rect x="520" y="508" width="110" height="9" rx="4"/>
+    <rect x="750" y="508" width="110" height="9" rx="4"/>
+    <rect x="980" y="508" width="110" height="9" rx="4"/>
+  </g>
+  <rect x="0" y="560" width="1200" height="70" fill="#0d2921"/>
+  <g>
+    <path d="M480 410 L522 356 h112 L678 410 Z" fill="#e8e2cf"/>
+    <rect x="418" y="406" width="364" height="54" rx="17" fill="#e8e2cf"/>
+    <path d="M494 402 L528 366 h42 v36 Z" fill="#173d33"/>
+    <path d="M584 366 h42 l36 36 h-78 Z" fill="#173d33"/>
+    <rect x="418" y="424" width="364" height="7" fill="#dfc166"/>
+    <circle cx="770" cy="416" r="7" fill="#dfc166"/>
+    <circle cx="494" cy="464" r="27" fill="#0d2921" stroke="#dfc166" stroke-width="5"/>
+    <circle cx="706" cy="464" r="27" fill="#0d2921" stroke="#dfc166" stroke-width="5"/>
+    <circle cx="494" cy="464" r="8" fill="#dfc166"/>
+    <circle cx="706" cy="464" r="8" fill="#dfc166"/>
+  </g>
+  <rect x="18" y="18" width="1164" height="594" rx="30" fill="none" stroke="#dfc166" stroke-width="5"/>
+</svg>

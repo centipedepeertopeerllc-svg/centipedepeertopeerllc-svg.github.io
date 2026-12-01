@@ -21,7 +21,9 @@
      later), and renders them as a rotating slideshow: advance every 8
      seconds, pause on hover / focus / tap, previous/next arrows and
      slide dots, a COMPANY BOARD tag pill, headline, body, an optional
-     link, and a meta line with the date and "Posted by".
+     link, an optional picture (image / imageAlt fields, added Dec 1,
+     2026 for the HPSJ ride-vendor notice), and a meta line with the
+     date and "Posted by".
    - When NO item is live — or the feed cannot be read — the whole
      section stays hidden (display:none) and nothing is rendered. There
      is no empty billboard on the page.
@@ -88,9 +90,14 @@
         if (s.link) {
           link = '<p class="gb-link"><a href="' + esc(s.link) + '">' + esc(s.linkText || "Learn more") + " &rarr;</a></p>";
         }
+        var img = "";
+        if (s.image) {
+          img = '<img class="gb-img" src="' + esc(s.image) + '" alt="' + esc(s.imageAlt || "") + '" loading="lazy" style="display:block;width:100%;max-width:430px;height:auto;border:2px solid #dfc166;border-radius:10px;margin:0 0 .6rem" />';
+        }
         return '<article class="gb-slide' + (i === idx ? " active" : "") + '" aria-hidden="' + (i === idx ? "false" : "true") + '">' +
           '<span class="gb-tag tag-board">' + esc(s.tag || "COMPANY BOARD") + "</span>" +
           '<h3 class="gb-headline">' + esc(s.headline) + "</h3>" +
+          img +
           '<p class="gb-body">' + esc(s.body) + "</p>" +
           link +
           '<p class="gb-meta">' + esc(fmtDay(s.date)) + " · Posted by " + esc(s.by || "Jarvis") + "</p>" +
