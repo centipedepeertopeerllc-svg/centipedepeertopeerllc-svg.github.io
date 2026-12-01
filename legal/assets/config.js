@@ -15,7 +15,7 @@ window.LEGAL_CONFIG = {
   // Legal Binder (CPP-BND-2026-001) tab index — titles only. The binder
   // itself is the official record; document contents are NOT in this portal.
   register: [
-    { tab: "Tab 1", title: "Policies", note: "Every company policy, CPP-POL-2026-001 onward, current text, drafts marked DRAFT." },
+    { tab: "Tab 1", title: "Policies", note: "Every company policy, CPP-POL-2026-001 onward, current text." },
     { tab: "Tab 2", title: "Governance", note: "Bylaws, Operating Agreement, Partnership Agreement (executed November 11, 2026); board and entity records." },
     { tab: "Tab 3", title: "Correspondence", note: "Secretary of State exchange and legal correspondence." },
     { tab: "Tab 4", title: "Verifications", note: "CPP-VER-2026-001 / -002 / -003 verification records." },
