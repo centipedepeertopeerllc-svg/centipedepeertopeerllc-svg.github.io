@@ -76,6 +76,15 @@ legend { font-weight: bold; color: var(--navy); padding: 0 0.4rem; }
 @media print {
   .app-header, aside.panel, .banner, #addendum-form, .no-print, #doc-viewer, #paperwork-form, #document-form, #queue-view, #sign-view { display: none !important; }
   .layout { grid-template-columns: 1fr; }
+  /* Printing a packet/summary prints ONLY that view (Dec 1, 2026 fix —
+     before this, Print handed the printer the entire dashboard page). */
+  body.printing-packet .app-header, body.printing-packet aside.panel, body.printing-packet .banner,
+  body.printing-packet #client-view, body.printing-packet #client-calendar-panel, body.printing-packet #housing-law-panel,
+  body.printing-packet #intake-panel, body.printing-packet footer.app-footer,
+  body.printing-packet #encounter-form, body.printing-packet #referral-form, body.printing-packet #enrollment-form,
+  body.printing-packet section.panel { display: none !important; }
+  body.printing-packet #main-panel { display: block !important; }
+  body.printing-packet #packet-view { display: block !important; }
 }
 
 /* ---- intake signature capture (CPP-POL-2026-043) ---- */

@@ -386,7 +386,10 @@ function renderClientView() {
     const p = payloadOf(r);
     return recordCard(r, `Referral — ${esc(p.referral_type || "Referral")} (${esc(p.status || "Referred")})`,
       `<p class="meta">Provider: ${esc(p.provider || "Not stated")} · Referred: ${esc(p.referred_date ? fmtD(p.referred_date) : "Not stated")}</p>
-       ${p.notes ? `<blockquote>${esc(p.notes)}</blockquote>` : ""}`);
+       ${p.notes ? `<blockquote>${esc(p.notes)}</blockquote>` : ""}
+       <p class="no-print"><button class="btn-small btn-ref-dl" type="button" data-id="${esc(r.id)}">Download referral form (PDF)</button>
+       <button class="btn-small btn-ref-print" type="button" data-id="${esc(r.id)}">Print referral form</button>
+       <button class="btn-small btn-ref-share" type="button" data-id="${esc(r.id)}">Share referral form</button></p>`);
   }).join("") : "<p>No referrals yet for this client.</p>";
   const enrHtml = enr.length ? enr.map((r) => {
     const p = payloadOf(r);
@@ -405,7 +408,9 @@ function renderClientView() {
         `<p class="meta">Client: ${esc(p.client_name || c.label)} · Completed by: ${esc(r.author)} · ${esc(fmtDT(r.created_at))}</p>
          <p class="meta">Binder filing: <strong>${filed ? "Filed to binder (marked " + esc(fmtDT(filed.created_at)) + " by " + esc(filed.author) + ")" : "Queued for binder filing — Jarvis carries this into the locked binder"}</strong></p>
          <p class="no-print"><button class="btn-small btn-view-pdf" type="button" data-id="${esc(r.id)}">View filled PDF</button>
-         <button class="btn-small btn-dl-pdf" type="button" data-id="${esc(r.id)}">Download PDF (for filing / printing)</button></p>`);
+         <button class="btn-small btn-dl-pdf" type="button" data-id="${esc(r.id)}">Download PDF</button>
+         <button class="btn-small btn-print-pdf" type="button" data-id="${esc(r.id)}">Print PDF</button>
+         <button class="btn-small btn-share-pdf" type="button" data-id="${esc(r.id)}">Share PDF</button></p>`);
     }
     const att = p.attachment;
     return recordCard(r, `Document — ${esc(p.title || "Untitled document")}`,
@@ -460,6 +465,11 @@ function renderClientView() {
   view.querySelectorAll(".btn-fill-form").forEach((btn) => btn.addEventListener("click", () => openPaperworkForm(btn.dataset.form)));
   view.querySelectorAll(".btn-view-pdf").forEach((btn) => btn.addEventListener("click", () => viewCompletionPdf(btn.dataset.id, false)));
   view.querySelectorAll(".btn-dl-pdf").forEach((btn) => btn.addEventListener("click", () => viewCompletionPdf(btn.dataset.id, true)));
+  view.querySelectorAll(".btn-print-pdf").forEach((btn) => btn.addEventListener("click", () => printCompletionPdf(btn.dataset.id)));
+  view.querySelectorAll(".btn-share-pdf").forEach((btn) => btn.addEventListener("click", () => shareCompletionPdf(btn.dataset.id)));
+  view.querySelectorAll(".btn-ref-dl").forEach((btn) => btn.addEventListener("click", () => referralAction(btn.dataset.id, "download")));
+  view.querySelectorAll(".btn-ref-print").forEach((btn) => btn.addEventListener("click", () => referralAction(btn.dataset.id, "print")));
+  view.querySelectorAll(".btn-ref-share").forEach((btn) => btn.addEventListener("click", () => referralAction(btn.dataset.id, "share")));
   view.querySelectorAll(".btn-view-att").forEach((btn) => btn.addEventListener("click", () => viewAttachment(btn.dataset.id, false)));
   view.querySelectorAll(".btn-dl-att").forEach((btn) => btn.addEventListener("click", () => viewAttachment(btn.dataset.id, true)));
   view.querySelectorAll(".btn-addendum").forEach((btn) => btn.addEventListener("click", () => {
@@ -493,8 +503,12 @@ function showPacket(c) {
     ${enc.length ? enc.slice(0, 10).map((r) => { const p = payloadOf(r); return `<p><strong>${esc(fmtDT(p.occurred_at || r.created_at))}</strong> — ${esc(p.service_provided || "")} · ${esc(p.location_type || "")}${p.data_text ? "<br>" + esc(p.data_text) : ""}</p>`; }).join("") : "<p>None recorded.</p>"}
     <p class="meta">Non-clinical peer support only — not medical, psychiatric, or legal advice. In an emergency, call 911. Client information is confidential; share only with a signed release of information or a judge-signed court order, per company practice.</p>
     <p class="no-print"><button class="btn-small" id="btn-print-packet" type="button">Print this packet</button>
+    <button class="btn-small" id="btn-dl-packet" type="button">Download packet (PDF)</button>
+    <button class="btn-small" id="btn-share-packet" type="button">Share packet</button>
     <button class="btn-small" id="btn-close-packet" type="button">Close packet</button></p>`;
-  $("btn-print-packet").addEventListener("click", () => window.print());
+  $("btn-print-packet").addEventListener("click", () => printPacket(c));
+  $("btn-dl-packet").addEventListener("click", () => { const b = packetPdfBlob(c); if (b) downloadBlob(b, packetFileName(c)); else alert("The packet PDF could not be generated — the PDF tool did not load. Reload the page and try again."); });
+  $("btn-share-packet").addEventListener("click", () => { const b = packetPdfBlob(c); if (b) sharePdfBlob(b, packetFileName(c), "Referral Packet — " + c.name); else alert("The packet PDF could not be generated — the PDF tool did not load. Reload the page and try again."); });
   $("btn-close-packet").addEventListener("click", () => { pv.hidden = true; });
   pv.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -537,12 +551,16 @@ function renderQueue() {
         <div class="meta">Client: ${esc(p.client_name || (c ? c.label : r.client_code))} · Completed by: ${esc(r.author)} · ${esc(fmtDT(r.created_at))}</div>
         <p class="no-print"><button class="btn-small btn-view-pdf" type="button" data-id="${esc(r.id)}">View filled PDF</button>
         <button class="btn-small btn-dl-pdf" type="button" data-id="${esc(r.id)}">Download PDF</button>
+        <button class="btn-small btn-print-pdf" type="button" data-id="${esc(r.id)}">Print PDF</button>
+        <button class="btn-small btn-share-pdf" type="button" data-id="${esc(r.id)}">Share PDF</button>
         <button class="btn-small btn-mark-filed" type="button" data-id="${esc(r.id)}">Mark filed to binder</button></p>
       </div>`;
     }).join("") : "<p>The queue is empty — every completed form has been marked filed to its binder.</p>"}
     <p class="no-print"><button class="btn-small" id="queue-close-2" type="button">Close queue</button></p>`;
   view.querySelectorAll(".btn-view-pdf").forEach((b) => b.addEventListener("click", () => viewCompletionPdf(b.dataset.id, false)));
   view.querySelectorAll(".btn-dl-pdf").forEach((b) => b.addEventListener("click", () => viewCompletionPdf(b.dataset.id, true)));
+  view.querySelectorAll(".btn-print-pdf").forEach((b) => b.addEventListener("click", () => printCompletionPdf(b.dataset.id)));
+  view.querySelectorAll(".btn-share-pdf").forEach((b) => b.addEventListener("click", () => shareCompletionPdf(b.dataset.id)));
   view.querySelectorAll(".btn-mark-filed").forEach((b) => b.addEventListener("click", () => markFiled(b.dataset.id)));
   const qc2 = $("queue-close-2");
   if (qc2) qc2.addEventListener("click", () => { view.hidden = true; });
@@ -722,15 +740,183 @@ function downloadUrl(url, name) {
   a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
 }
+/* ---- Device-safe PDF delivery (Dec 1, 2026 fix) ----
+   Root cause of the dead save/print controls: the only download path was
+   an <a download> click on a blob: URL, which iPhone/iPad Safari ignores
+   (nothing happens — no save, no error), and the only print path was
+   window.print() on the whole dashboard page, which does nothing in the
+   installed (standalone) web app on iOS and prints the entire page on
+   desktop. The functions below give every completed form three working
+   routes on every device: Download, Print, and Share. */
+function isIOSDevice() {
+  return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  if (isIOSDevice()) {
+    /* iOS Safari: open the PDF — its own viewer carries Save to Files,
+       Print, and Share. A download-attribute click is a silent no-op. */
+    const w = window.open(url, "_blank");
+    if (!w) downloadUrl(url, name);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return "opened";
+  }
+  downloadUrl(url, name);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return "downloaded";
+}
+function printPdfBlob(blob, title, meta, name) {
+  const url = URL.createObjectURL(blob);
+  const w = window.open(url, "_blank");
+  if (w) { setTimeout(() => URL.revokeObjectURL(url), 60000); return true; }
+  /* Popup blocked: fall back to the in-page viewer, whose own toolbar
+     carries print/download on every device. */
+  showViewer(title, meta, url, name);
+  setStatus("The PDF opened in the viewer below — use its print or share button to print it.");
+  return false;
+}
+async function sharePdfBlob(blob, name, title) {
+  let file = null;
+  try { file = new File([blob], name, { type: "application/pdf" }); } catch { file = null; }
+  if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: title || name }); return "shared"; }
+    catch (e) { if (e && e.name === "AbortError") return "cancelled"; }
+  }
+  if (navigator.share) {
+    try { await navigator.share({ title: title || name, text: (title || name) + " — Centipede Peer to Peer, LLC. The filled PDF itself is downloaded in this tab so it can be attached." }); downloadBlob(blob, name); return "shared"; }
+    catch (e) { if (e && e.name === "AbortError") return "cancelled"; }
+  }
+  const how = downloadBlob(blob, name);
+  setStatus(how === "opened"
+    ? "Sharing isn't built into this browser — the PDF opened above; tap its share button to send it, or save it to Files."
+    : "Sharing isn't built into this browser — the PDF was downloaded; attach it to an email or message to send it.");
+  return "fallback";
+}
 function viewCompletionPdf(recordId, download) {
   const r = state.records.find((x) => x.id === recordId);
   if (!r) return;
   const blob = completionPdfBlob(r);
   if (!blob) { alert("The filled PDF could not be generated — the form template or PDF tool did not load. Reload the page and try again."); return; }
+  if (download) { downloadBlob(blob, pdfFileName(r)); return; }
   const url = URL.createObjectURL(blob);
-  if (download) { downloadUrl(url, pdfFileName(r)); setTimeout(() => URL.revokeObjectURL(url), 4000); return; }
   const p = payloadOf(r);
   showViewer("Filled PDF — " + (p.form_title || "Form"), "Client: " + (p.client_name || r.client_code) + " · Completed by " + r.author + " · " + fmtDT(r.created_at) + " · The locked client binder is the official record.", url, pdfFileName(r));
+}
+function printCompletionPdf(recordId) {
+  const r = state.records.find((x) => x.id === recordId);
+  if (!r) return;
+  const blob = completionPdfBlob(r);
+  if (!blob) { alert("The filled PDF could not be generated — the form template or PDF tool did not load. Reload the page and try again."); return; }
+  const p = payloadOf(r);
+  printPdfBlob(blob, "Filled PDF — " + (p.form_title || "Form"), "Client: " + (p.client_name || r.client_code) + " · Completed by " + r.author + " · " + fmtDT(r.created_at) + " · The locked client binder is the official record.", pdfFileName(r));
+}
+async function shareCompletionPdf(recordId) {
+  const r = state.records.find((x) => x.id === recordId);
+  if (!r) return;
+  const blob = completionPdfBlob(r);
+  if (!blob) { alert("The filled PDF could not be generated — the form template or PDF tool did not load. Reload the page and try again."); return; }
+  const p = payloadOf(r);
+  await sharePdfBlob(blob, pdfFileName(r), (p.form_title || "Form") + " — " + (p.client_name || r.client_code));
+}
+/* ---- Single-referral form PDF (from a saved referral record) ---- */
+function referralPdfBlob(r) {
+  if (!window.CentipedePDF) return null;
+  const p = payloadOf(r);
+  const c = clientByCode(r.client_code);
+  const form = {
+    title: "Referral Form — " + (p.referral_type || "Referral"),
+    source: "Client Dashboard referral record " + r.id,
+    intro: "Referral recorded in the Centipede Client Dashboard. Centipede Peer to Peer, LLC provides voluntary, non-clinical peer support and service coordination; a referral does not guarantee acceptance by the receiving provider. Confidential — share only with a signed release of information or a judge-signed court order, per company practice.",
+    sections: [{ heading: "Referral details", fields: [
+      { key: "client", label: "Client", type: "text" },
+      { key: "referral_type", label: "Referral type", type: "text" },
+      { key: "status", label: "Status", type: "text" },
+      { key: "provider", label: "Provider / destination", type: "text" },
+      { key: "referred_date", label: "Referred date", type: "text" },
+      { key: "entered_by", label: "Entered by", type: "text" },
+      { key: "entered_at", label: "Entered at", type: "text" },
+      { key: "notes", label: "Notes", type: "textarea" }
+    ] }]
+  };
+  const values = {
+    client: c ? c.label : r.client_code,
+    referral_type: p.referral_type || "",
+    status: p.status || "",
+    provider: p.provider || "",
+    referred_date: p.referred_date ? fmtD(p.referred_date) : "",
+    entered_by: r.author || "",
+    entered_at: fmtDT(r.created_at),
+    notes: p.notes || ""
+  };
+  return window.CentipedePDF.buildBlob(form, {
+    clientLabel: c ? c.label : r.client_code,
+    clientCode: r.client_code,
+    completedBy: r.author,
+    completedAtDisplay: fmtDT(r.created_at),
+    values
+  });
+}
+function referralFileName(r) {
+  return "referral-form-" + r.client_code + "-" + String(r.created_at || "").slice(0, 10) + ".pdf";
+}
+async function referralAction(recordId, mode) {
+  const r = state.records.find((x) => x.id === recordId);
+  if (!r) return;
+  const blob = referralPdfBlob(r);
+  if (!blob) { alert("The referral PDF could not be generated — the PDF tool did not load. Reload the page and try again."); return; }
+  const name = referralFileName(r);
+  if (mode === "download") { downloadBlob(blob, name); return; }
+  if (mode === "print") {
+    const c = clientByCode(r.client_code);
+    printPdfBlob(blob, "Referral Form — " + (c ? c.name : r.client_code), "Client: " + (c ? c.label : r.client_code) + " · Entered by " + r.author + " · " + fmtDT(r.created_at) + " · The locked client binder is the official record.", name);
+    return;
+  }
+  if (mode === "share") { await sharePdfBlob(blob, name, "Referral Form — " + (payloadOf(r).referral_type || "Referral")); }
+}
+/* ---- Referral Packet as a PDF (same content as the print packet) ---- */
+function packetFileName(c) {
+  return "referral-packet-" + c.code + "-" + new Date().toISOString().slice(0, 10) + ".pdf";
+}
+function packetPdfBlob(c) {
+  if (!window.CentipedePDF) return null;
+  const ref = recordsFor(c.code, "referral");
+  const enr = recordsFor(c.code, "enrollment");
+  const enc = recordsFor(c.code, "encounter");
+  const fields = [];
+  const values = {};
+  const add = (key, label, val) => { fields.push({ key, label, type: "textarea" }); values[key] = val || "None recorded."; };
+  add("enrollments", "Enrollments", enr.map((r) => { const p = payloadOf(r); return (p.program_name || "") + " [" + (p.status || "") + "] — enrolled " + (p.enrolled_date ? fmtD(p.enrolled_date) : "Not stated") + (p.notes ? " — " + p.notes : ""); }).join("\n"));
+  add("referrals", "Referrals", ref.map((r) => { const p = payloadOf(r); return (p.referral_type || "Referral") + " — " + (p.provider || "Provider not stated") + " · Status: " + (p.status || "") + " · Referred: " + (p.referred_date ? fmtD(p.referred_date) : "Not stated") + (p.notes ? " · " + p.notes : ""); }).join("\n"));
+  add("encounters", "Recent encounters (summary)", enc.slice(0, 10).map((r) => { const p = payloadOf(r); return fmtDT(p.occurred_at || r.created_at) + " — " + (p.service_provided || "") + " · " + (p.location_type || "") + (p.data_text ? " · " + p.data_text : ""); }).join("\n"));
+  const form = {
+    title: "Referral Packet — " + c.name + " (" + c.code + ")",
+    source: "Client Dashboard Referral Packet export",
+    intro: "Prepared " + fmtDT(new Date().toISOString()) + " by " + state.user.name + " from Client Dashboard entries (author + timestamp on each record). Locked client binders remain the official record. Non-clinical peer support only — not medical, psychiatric, or legal advice. In an emergency, call 911. Client information is confidential; share only with a signed release of information or a judge-signed court order, per company practice.",
+    sections: [{ heading: "Packet contents", fields }]
+  };
+  return window.CentipedePDF.buildBlob(form, {
+    clientLabel: c.label, clientCode: c.code,
+    completedBy: state.user.name, completedAtDisplay: fmtDT(new Date().toISOString()),
+    values
+  });
+}
+function printPacket(c) {
+  /* Print ONLY the packet: the print stylesheet hides everything else
+     while body.printing-packet is set. window.print() is a no-op in the
+     iOS standalone web app, so there the packet PDF opens instead — its
+     viewer carries a working Print button. */
+  if (isIOSDevice()) {
+    const b = packetPdfBlob(c);
+    if (b) { printPdfBlob(b, "Referral Packet — " + c.name, "Client: " + c.label + " · The locked client binder is the official record.", packetFileName(c)); return; }
+  }
+  printPacketView();
+}
+function printPacketView() {
+  document.body.classList.add("printing-packet");
+  const clear = () => { document.body.classList.remove("printing-packet"); window.removeEventListener("afterprint", clear); };
+  window.addEventListener("afterprint", clear);
+  setTimeout(clear, 60000);
+  window.print();
 }
 function viewAttachment(recordId, download) {
   const r = state.records.find((x) => x.id === recordId);
@@ -860,13 +1046,6 @@ async function onSaveAddendum(e) {
   $("a-text").value = "";
   renderClientView();
 }
-
-/* ---------------- boot ---------------- */
-(function boot() {
-  initLogin();
-  const user = CPPAuth.restoreSession();
-  if (user) { state.user = user; enterApp(); }
-})();
 
 /* ---------------- intake: before membership (CPP-POL-2026-043) ---------------- */
 const LS_INTAKES = "cpp.clients.intakes.v1";
@@ -1115,7 +1294,7 @@ function showSignedSummary(intakeId) {
     <p class="meta">Non-clinical peer support only — not medical, psychiatric, or legal advice. In an emergency, call 911. Client information is confidential; share only with a signed release of information or a judge-signed court order, per company practice.</p>
     <p class="no-print"><button class="btn-small" id="btn-print-summary" type="button">Print this summary</button>
     <button class="btn-small" id="btn-close-summary" type="button">Close summary</button></p>`;
-  $("btn-print-summary").addEventListener("click", () => window.print());
+  $("btn-print-summary").addEventListener("click", () => printPacketView());
   $("btn-close-summary").addEventListener("click", () => { pv.hidden = true; });
   pv.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -1210,3 +1389,11 @@ const answers = [];
   });
   renderIntakes();
 }
+
+/* ---------------- boot ---------------- */
+(function boot() {
+  initLogin();
+  const user = CPPAuth.restoreSession();
+  if (user) { state.user = user; enterApp(); }
+})();
+
