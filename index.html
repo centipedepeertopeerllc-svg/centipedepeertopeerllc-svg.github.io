@@ -325,6 +325,42 @@
 </header>
 
 <main id="top">
+  <!-- FIRST CONTACTS — added December 4, 2026 at the direction of the Chief
+       Executive Officer: the business's first contacts, with their positions,
+       at the opening of the front page, standing out big. -->
+  <style>
+    .fc-panel{background:linear-gradient(160deg,#173d33,#0d2921);border:2px solid #b8933a;border-top:8px solid #dfc166;border-radius:14px;color:#fff;padding:1.4rem 1.4rem 1.5rem;margin:1.2rem 0;box-shadow:0 12px 32px rgba(23,61,51,.22)}
+    .fc-kicker{display:block;color:#dfc166;font-weight:800;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.4rem}
+    .fc-panel h2{color:#fff;font-size:1.9rem;margin:0 0 1rem;line-height:1.2}
+    .fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+    .fc-card{background:rgba(255,255,255,.07);border:1px solid rgba(223,193,102,.55);border-radius:12px;padding:1.1rem 1.2rem}
+    .fc-name{font-size:1.55rem;font-weight:800;color:#fff;margin:0;line-height:1.2}
+    .fc-role{color:#dfc166;font-weight:700;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;margin:.25rem 0 .6rem}
+    .fc-phone{font-size:1.6rem;font-weight:800;margin:0}
+    .fc-phone a{color:#f3c96a;text-decoration:none}
+    .fc-phone a:hover{text-decoration:underline}
+    .fc-note{color:#eef2ec;font-size:1rem;margin:1rem 0 0}
+  </style>
+  <div class="wrap">
+    <section class="fc-panel" id="first-contacts" aria-label="First contacts for the business">
+      <span class="fc-kicker">Centipede Peer to Peer, LLC</span>
+      <h2>Your First Contacts</h2>
+      <div class="fc-grid">
+        <div class="fc-card">
+          <p class="fc-name">Levi Spears</p>
+          <p class="fc-role">Chief Executive Officer</p>
+          <p class="fc-phone"><a href="tel:+12096490928">(209) 649-0928</a></p>
+        </div>
+        <div class="fc-card">
+          <p class="fc-name">Thomas Clark</p>
+          <p class="fc-role">Officer of the Day</p>
+          <p class="fc-phone"><a href="tel:+12096259862">(209) 625-9862</a></p>
+        </div>
+      </div>
+      <p class="fc-note">New to Centipede, or not sure where to start? Call one of us first. We will listen, and we will point you to the right help.</p>
+    </section>
+  </div>
+
   <!-- EMERGENCY BILLBOARD — Centipede brand frame; shown only while an
        emergency notice is live in assets/emergency-billboard.json. When no
        notice is live, the section stays hidden and nothing renders. -->
