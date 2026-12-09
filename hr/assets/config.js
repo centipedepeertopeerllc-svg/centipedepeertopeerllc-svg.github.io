@@ -24,7 +24,8 @@ window.HR_CONFIG = {
     { username: "eric.jacobson", name: "Eric Jacobson", role: "Human Resources", admin: false, employeeId: null, seeAll: true, tempPasswordSha256: "7785ed88a44154af673a07bfbfb007ceb13d3831b9261a741a2b1319bb6cca95" },
     { username: "junior.spears", name: "Levi Spears (Junior)", role: "Field Team Member", admin: false, employeeId: 2002, seeAll: false, tempPasswordSha256: "a02779717669dfed5e5c60c5f530472055f1babdfb1726b1d64d4b9611bee740" },
     { username: "monica.frishkorn", name: "Monica Frishkorn-Wellner", role: "Board Director", admin: false, employeeId: 2003, seeAll: false, tempPasswordSha256: "ff68bdd6f13c9d916e42b923a59f2a286327f8a9f18cb9ebdf9ee3ba59ef0763" },
-    { username: "jeremy.hughes", name: "Jeremy Hughes", role: "Board Member", admin: false, employeeId: 2004, seeAll: false, tempPasswordSha256: "30d7dc38f88e2c8c9b926f2c6593d77763fa5a5d2512e8a0116b324c50028f19" }
+    { username: "jeremy.hughes", name: "Jeremy Hughes", role: "Board Member", admin: false, employeeId: 2004, seeAll: false, tempPasswordSha256: "30d7dc38f88e2c8c9b926f2c6593d77763fa5a5d2512e8a0116b324c50028f19" },
+    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "cfe8eba1eb863402d9271842d11ff9b3f4f8cac2176b7218a872ee790062a825" }
   ],
 
   // People seed — names, employee IDs, and roles ONLY. No personal data
