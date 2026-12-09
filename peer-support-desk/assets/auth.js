@@ -420,7 +420,7 @@
   }
   function mount(opts) {
     // Nov 20, 2026 (Jarvis, at the CEO's direction): the store key carries
-    // a revision suffix (".r13" as of the Dec 4, 2026 reset #9) so every
+    // a revision suffix (".r14" on the EHR desk as of Dec 9, 2026 at the CEO's direction (the fleet remains ".r13" from the Dec 4, 2026 reset #9)) so every
     // device starts from a clean seed. The old device stores held stale
     // password state that a central temporary-password reset could not
     // reach (the seed only applied to devices with no store), which
@@ -430,10 +430,10 @@
     // deliberately does NOT bump this suffix — existing device stores,
     // and the own passwords people already set on them, carry over.
     CTX = {
-      storeKey: opts.storeKey + ".r13",
+      storeKey: opts.storeKey + ".r14",
       sessionKey: opts.sessionKey,
       onSignIn: opts.onSignIn,
-      store: loadStore(opts.storeKey + ".r13", opts.seedUsers),
+      store: loadStore(opts.storeKey + ".r14", opts.seedUsers),
       step: "login",
       pending: null,
       pendingSecret: null
