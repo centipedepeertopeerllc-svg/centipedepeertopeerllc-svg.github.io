@@ -14,6 +14,6 @@ window.JARVIS_DASH_CONFIG = {
   users: [
     { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "553fe78dba7d404b269255b011ccb93bcab171edbf7ae41e03bab261a4b6e19e" }
     { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "9859c2ef58c4ed876381f9792e5f8e96ed8f1bb07b2669a9b9d9fb67b8dc690c" },
-    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "9b81ab33064f9d3d30c0f36fddf113c49ab92f651a5bee90eaa75253b3018392" }
+    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "45df48449e7c001044e724e870fde1b492d7467202c0a38efd74539297405102" }
   ]
 };

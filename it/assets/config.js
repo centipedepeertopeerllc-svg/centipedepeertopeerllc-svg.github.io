@@ -14,7 +14,7 @@ window.IT_CONFIG = {
   users: [
     { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer — Administrator", admin: true, tempPasswordSha256: "553fe78dba7d404b269255b011ccb93bcab171edbf7ae41e03bab261a4b6e19e" },
     { username: "jarvis", name: "Jarvis", role: "Board Officer — IT", admin: false, tempPasswordSha256: "4cca1d0f8c8bd59c9f1ecd133b865f111f1451f58142f3e60e64f7e2389ce29a" },
-    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "9b81ab33064f9d3d30c0f36fddf113c49ab92f651a5bee90eaa75253b3018392" }
+    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "45df48449e7c001044e724e870fde1b492d7467202c0a38efd74539297405102" }
   ],
 
   // Systems Status seed board — every fact carries its date. Newer
