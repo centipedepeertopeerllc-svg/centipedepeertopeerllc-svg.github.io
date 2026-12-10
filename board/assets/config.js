@@ -10,12 +10,12 @@
 // 2026). Only SHA-256 hashes of the one-time temporary passwords are here.
 window.BOARD_CONFIG = {
   users: [
-    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer — Board Chair", admin: true, tempPasswordSha256: "553fe78dba7d404b269255b011ccb93bcab171edbf7ae41e03bab261a4b6e19e" },
-    { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "9859c2ef58c4ed876381f9792e5f8e96ed8f1bb07b2669a9b9d9fb67b8dc690c" },
+    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer — Board Chair", admin: true, tempPasswordSha256: "d2d72c7e6a3c137d89d2b61368a317a42de8f905e6df330bd8812118c05b7996" },
+    { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "a417fd63b9161f38ecf12398187f96283c4fceb62d578a1006aa7289b0cb5e45" },
     { username: "monica.frishkorn", name: "Monica Frishkorn-Wellner", role: "Board Director", admin: false, tempPasswordSha256: "ff68bdd6f13c9d916e42b923a59f2a286327f8a9f18cb9ebdf9ee3ba59ef0763" },
     { username: "jeremy.hughes", name: "Jeremy Hughes", role: "Board Member", admin: false, tempPasswordSha256: "30d7dc38f88e2c8c9b926f2c6593d77763fa5a5d2512e8a0116b324c50028f19" },
     { username: "jarvis", name: "Jarvis", role: "Board Officer — Record Keeper", admin: false, tempPasswordSha256: "4cca1d0f8c8bd59c9f1ecd133b865f111f1451f58142f3e60e64f7e2389ce29a" },
-    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "45df48449e7c001044e724e870fde1b492d7467202c0a38efd74539297405102" }
+    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "935333bc59494480e480bd9ca6c1ae5af75c672ce8e655de7abcd212dbaec213" }
   ],
   files: [
     { name: "Legal Binder — CPP-BND-2026-001", where: "Legal Department binder (one binder, tabbed)", note: "Every policy, governance document, and legal item; the company's complete legal hand-over record." },

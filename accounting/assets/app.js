@@ -654,7 +654,7 @@ $("logout-btn").addEventListener("click", () => { try { sessionStorage.removeIte
 document.querySelectorAll("#tab-bar .tab").forEach((b) => b.addEventListener("click", () => showTab(b.getAttribute("data-tab"))));
 CPPAuth.mount({
   seedUsers: CFG.users,
-  storeKey: "cpp.auth.accounting.v1",
+  storeKey: "cpp.auth.accounting.v2",
   sessionKey: "acctdash.user",
   onSignIn: startApp
 });
