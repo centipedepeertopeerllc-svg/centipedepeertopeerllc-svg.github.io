@@ -430,10 +430,10 @@
     // deliberately does NOT bump this suffix — existing device stores,
     // and the own passwords people already set on them, carry over.
     CTX = {
-      storeKey: opts.storeKey + ".r14",
+      storeKey: opts.storeKey + ".r15",
       sessionKey: opts.sessionKey,
       onSignIn: opts.onSignIn,
-      store: loadStore(opts.storeKey + ".r14", opts.seedUsers),
+      store: loadStore(opts.storeKey + ".r15", opts.seedUsers),
       step: "login",
       pending: null,
       pendingSecret: null

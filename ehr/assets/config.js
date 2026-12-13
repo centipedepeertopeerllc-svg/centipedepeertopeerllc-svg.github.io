@@ -15,9 +15,9 @@
 // Portal-wide sign-in agreement holds.
 window.EHR_CONFIG = {
   users: [
-    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "553fe78dba7d404b269255b011ccb93bcab171edbf7ae41e03bab261a4b6e19e" },
-    { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "9859c2ef58c4ed876381f9792e5f8e96ed8f1bb07b2669a9b9d9fb67b8dc690c" },
-    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator", admin: false, tempPasswordSha256: "cfe8eba1eb863402d9271842d11ff9b3f4f8cac2176b7218a872ee790062a825" }
+    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "654ae0352bf907fff5295bc85fe21f0132e0e0062705682308968bd8e1d11dee" },
+    { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "ab6e5e3023dee15d826d7c394a808368cd3df01a33a7fe129356de7ce99a092a" },
+    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator", admin: false, tempPasswordSha256: "ce9d3c98304708b6ca07794a31af59035658088b9e35d78260319756b2311cf0" }
   ],
 
   programs: [

@@ -8,6 +8,6 @@
 // authenticator app — the same security as the other fleet portals.
 window.ACCOUNTING_CONFIG = {
   users: [
-    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "295ff09d47e34c62ceb59d1f25597e8f3b8e58f3edc5e486c5a8547d655c45b5" }
+    { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "e57ad16e809f554136597bbb3b99dd137312b632652060b48d777be4476137e7" }
   ]
 };
