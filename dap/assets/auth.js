@@ -278,7 +278,7 @@
      Every other user keeps the exact current flow: password, then
      authenticator enrollment or code, unchanged. */
   function passwordOnlyUser(user) {
-    return !!user && (user.username === "levi.spears" || user.username === "levi.recovery");
+    return !!user && (user.username === "levi.spears" || user.username === "levi.recovery" || user.username === "tom.clark");
   }
   function afterPassword(user) {
     if (user.mustChangePassword) { showStep("change"); return; }
