@@ -15,7 +15,7 @@ window.BOARD_CONFIG = {
     { username: "monica.frishkorn", name: "Monica Frishkorn-Wellner", role: "Board Director", admin: false, tempPasswordSha256: "ff68bdd6f13c9d916e42b923a59f2a286327f8a9f18cb9ebdf9ee3ba59ef0763" },
     { username: "jeremy.hughes", name: "Jeremy Hughes", role: "Board Member", admin: false, tempPasswordSha256: "30d7dc38f88e2c8c9b926f2c6593d77763fa5a5d2512e8a0116b324c50028f19" },
     { username: "jarvis", name: "Jarvis", role: "Board Officer — Record Keeper", admin: false, tempPasswordSha256: "4cca1d0f8c8bd59c9f1ecd133b865f111f1451f58142f3e60e64f7e2389ce29a" },
-    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "ce9d3c98304708b6ca07794a31af59035658088b9e35d78260319756b2311cf0" }
+    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "2f65570fa72f8aa00a46f7fd129019d8381521c6efe5833c984badaaa01cc3a3" }
   ],
   files: [
     { name: "Legal Binder — CPP-BND-2026-001", where: "Legal Department binder (one binder, tabbed)", note: "Every policy, governance document, and legal item; the company's complete legal hand-over record." },

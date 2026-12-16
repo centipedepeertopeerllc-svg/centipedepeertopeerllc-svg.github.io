@@ -294,9 +294,14 @@
      levi.recovery, sign in with password only — no authenticator code
      prompt and no authenticator enrollment step, on every portal.
      Every other user keeps the exact current flow: password, then
-     authenticator enrollment or code, unchanged. */
+     authenticator enrollment or code, unchanged.
+     Dec 9, 2026 (Jarvis, at the CEO's mandatory direction — "the
+     simple way: one password put in, create a password, done — no
+     identification code step"): tom.clark is added to this same
+     password-only treatment, on every dashboard, so he and the CEO
+     sign in the same way. No other user is changed. */
   function passwordOnlyUser(user) {
-    return !!user && (user.username === "levi.spears" || user.username === "levi.recovery");
+    return !!user && (user.username === "levi.spears" || user.username === "levi.recovery" || user.username === "tom.clark");
   }
   function afterPassword(user) {
     if (user.mustChangePassword) { showStep("change"); return; }

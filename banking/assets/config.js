@@ -22,7 +22,7 @@ window.BANKING_CONFIG = {
     { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "ab6e5e3023dee15d826d7c394a808368cd3df01a33a7fe129356de7ce99a092a" },
     { username: "jarvis", name: "Jarvis", role: "Board Officer", admin: false, tempPasswordSha256: "4cca1d0f8c8bd59c9f1ecd133b865f111f1451f58142f3e60e64f7e2389ce29a" },
     { username: "eric.jacobson", name: "Eric Jacobson", role: "Human Resources", admin: false, tempPasswordSha256: "7785ed88a44154af673a07bfbfb007ceb13d3831b9261a741a2b1319bb6cca95" },
-    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "ce9d3c98304708b6ca07794a31af59035658088b9e35d78260319756b2311cf0" }
+    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "2f65570fa72f8aa00a46f7fd129019d8381521c6efe5833c984badaaa01cc3a3" }
   ],
 
   // Accounts on record. Balances are point-in-time records with an as-of
