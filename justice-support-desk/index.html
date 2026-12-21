@@ -191,6 +191,7 @@
       <button type="button" data-tab="contacts">Contacts</button>
       <button type="button" data-tab="policies">Policies</button>
       <button type="button" data-tab="documents">Program Documents</button>
+      <button type="button" data-tab="careplans">Care Plans</button>
       <button type="button" data-tab="admin" id="tab-admin" hidden>Admin &amp; Data</button>
     </nav>
 
@@ -202,6 +203,7 @@
     <section id="view-contacts" hidden></section>
     <section id="view-policies" hidden></section>
     <section id="view-documents" hidden></section>
+    <section id="view-careplans" hidden></section>
     <section id="view-admin" hidden></section>
   </main>
 
@@ -219,6 +221,7 @@
 <script src="assets/auth.js"></script>
 <script src="assets/branding.js"></script>
 <script>document.querySelectorAll(".brand-logo").forEach(function (i) { i.src = window.JS_LOGO; }); document.querySelectorAll(".brand-seal").forEach(function (i) { i.src = window.JS_SEAL; });</script>
+<script src="assets/care-plans.js"></script>
 <script src="assets/app.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
