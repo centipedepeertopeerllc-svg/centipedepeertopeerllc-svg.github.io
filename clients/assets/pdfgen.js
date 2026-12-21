@@ -7,7 +7,7 @@
    frame), download for filing/printing, and the binder record.
 
    The header block uses the company's CURRENT letterhead contact
-   standard (business cell (209) 871-3939 and the current website), per
+   standard (business cell (209) 649-0928 and the current website), per
    the CEO's standing contact update. The paper originals in the
    Library still show the retired cell number and the old .org site;
    every field, statement, and section below the header mirrors the
@@ -103,8 +103,8 @@ window.CentipedePDF = (function () {
     const lines = [];
     const push = (text, opts) => lines.push(Object.assign({ text }, opts || {}));
     push("Centipede Peer to Peer, LLC", { bold: true, size: 15, color: "navy" });
-    push("Cell: (209) 871-3939 | Office: (209) 625-9863 or (209) 426-0964", { size: 8.5 });
-    push("Email: centipedepeertopeer.llc@gmail.com | Board: board.centipedepeertopeer.llc@gmail.com", { size: 8.5 });
+    push("Cell: (209) 649-0928", { size: 8.5 });
+    push("Email: levispears@centipedepeertopeer.llc | Board: board.centipedepeertopeer.llc@gmail.com", { size: 8.5 });
     push("Web: www.centipedepeertopeer.llc | LIC: 0714781", { size: 8.5 });
     push("717 E. Longview Ave., Stockton, CA 95207 | CalMHSA Driven", { size: 8.5 });
     push("", {});

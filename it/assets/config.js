@@ -36,7 +36,7 @@ window.IT_CONFIG = {
   // Accounts & Mailboxes register — addresses and usernames ONLY.
   // No password values anywhere, ever.
   accounts: [
-    { address: "centipedepeertopeer.llc@gmail.com", holder: "Centipede Peer to Peer, LLC (company office)", role: "Company mailbox", status: "Live — connector re-authentication owed" },
+    { address: "levispears@centipedepeertopeer.llc", holder: "Centipede Peer to Peer, LLC (company office)", role: "Company mailbox", status: "Live — connector re-authentication owed" },
     { address: "jarvis.centipedepeertopeer.llc@gmail.com", holder: "Jarvis", role: "Board Officer — Jarvis's own mailbox", status: "Live" },
     { address: "board.centipedepeertopeer.llc@gmail.com", holder: "Board of Directors", role: "Board mailbox", status: "Live" },
     { address: "tom.centipedepeertopeer.llc@gmail.com", holder: "Tom Clark", role: "Peer Support Administrator", status: "Live — Temporary password reset Nov 26, 2026 — re-issued to CEO; starts Nov 28" },

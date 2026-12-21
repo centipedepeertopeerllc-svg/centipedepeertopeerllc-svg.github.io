@@ -35,7 +35,7 @@
      certificate issues; when a certificate issues, set mr: true here.
      Uncertain means no seal — never the other way. */
   const PLATES = {
-    levi:   { name: "Levi Allen Spears", title: "Chief Executive Officer", seal: "levi.png", email: "levi@centipedepeertopeer.llc", phone: "Cell: (209) 871-3939", mr: true, mrCaption: "Certified Mandated Reporter" },
+    levi:   { name: "Levi Allen Spears", title: "Chief Executive Officer", seal: "levi.png", email: "levi@centipedepeertopeer.llc", phone: "Cell: (209) 649-0928", mr: true, mrCaption: "Certified Mandated Reporter" },
     tom:    { name: "Thomas Leo Clark III", title: "Certified Peer Support Specialist", seal: "tom.png", email: "tom@centipedepeertopeer.llc", phone: "Cell: (925) 409-4361", mr: false },
     eric:   { name: "Eric Jacobson", title: "Human Resources (HR)", seal: "eric.png", email: "eric@centipedepeertopeer.llc", phone: "", mr: false },
     junior: { name: "Levi Spears Jr.", title: "Field Team Member", seal: "junior.png", email: "junior@centipedepeertopeer.llc", phone: "", mr: false },
@@ -115,8 +115,8 @@
     <table cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
       <td width="34" valign="middle"><img src="${sealSrc("company.png")}" width="30" height="30" alt="Centipede Peer to Peer, LLC company seal" style="display:block;width:30px;height:30px;"/></td>
       <td valign="middle" style="font-size:11px;color:#f0ead6;line-height:1.55;">717 E. Longview Ave., Stockton, CA 95207 &nbsp;|&nbsp; LIC: 0714781<br/>
-      Cell: (209) 871-3939<br/>
-      Email: centipedepeertopeer.llc@gmail.com &nbsp;|&nbsp; Board: board.centipedepeertopeer.llc@gmail.com<br/>
+      Cell: (209) 649-0928<br/>
+      Email: levispears@centipedepeertopeer.llc &nbsp;|&nbsp; Board: board.centipedepeertopeer.llc@gmail.com<br/>
       Web: www.centipedepeertopeer.llc<br/>
       <span style="color:#dfc166;font-weight:bold;">Family Run Company</span> <span style="color:#ffffff;">— Peer Support &amp; Homeless Outreach, Stockton, California</span></td>
     </tr></table>
@@ -137,7 +137,7 @@
     });
   }
 
-  function defaultSig(p) { return p.name + "\n" + p.role + "\nCentipede Peer to Peer, LLC\n" + p.address + " | (209) 871-3939"; }
+  function defaultSig(p) { return p.name + "\n" + p.role + "\nCentipede Peer to Peer, LLC\n" + p.address + " | (209) 649-0928"; }
   function identity() {
     const id = store.get(IKEY, null);
     if (id && PEOPLE.some((p) => p.key === id.key)) return Object.assign({}, PEOPLE.find((p) => p.key === id.key), id);

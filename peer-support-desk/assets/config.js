@@ -10,6 +10,8 @@
 // each person.
 // Access: Tom Clark (primary), the CEO (oversight, admin), and Jarvis.
 window.PEER_DESK_CONFIG = {
+  supabaseUrl: "https://xaogzcoefeirezhicovs.supabase.co",
+  supabasePublishableKey: "sb_publishable_nek2I10pkRAWf8_-m3X0UA_aQVAH-lR",
   users: [
     { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "91bf1f1a74d12f9164379eae1756458cdf4bba30b245746cd2e0dbac72082ac0" },
     { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "bc1468a938c659bd1446aade44819cd273569daa5373b0bc2535d6f13645d25c" },

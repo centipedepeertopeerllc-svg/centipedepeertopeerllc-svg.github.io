@@ -194,6 +194,12 @@ async function enterApp() {
   $("app").hidden = false;
   $("who").textContent = "Signed in: " + state.user.name + " (" + state.user.role + ")";
   buildApp();
+  if (window.CentipedeCarePlans) {
+    CentipedeCarePlans.mount($("care-plans"), {
+      supabaseUrl: CFG.supabaseUrl, supabaseKey: CFG.supabasePublishableKey, table: "care_plans",
+      clients: CFG.clients, authors: CFG.authors, user: state.user, lsKey: "dapdash.careplans.v1"
+    });
+  }
   state.outbox = loadOutbox();
   await refreshNotes();
   flushOutbox();

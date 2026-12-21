@@ -152,7 +152,12 @@ async function refreshRecords(quiet = false) {
   }
   renderBanner();
   renderPeople();
-  renderPerson();
+  try { renderPerson(); }
+  catch (err) {
+    console.error("Person view failed to render:", err);
+    const panel = $("main-panel");
+    if (panel) panel.innerHTML = '<p class="banner warn">This person\'s record could not be displayed just now. The record itself is saved — reload the page, and tell Jarvis if it happens again.</p>';
+  }
   if (!quiet) setStatus("");
 }
 

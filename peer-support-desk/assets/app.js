@@ -102,6 +102,14 @@ function enterApp() {
   renderSeedList("needs-list", CFG.needsTom);
   renderSeedList("client-list", CFG.myClients);
   renderDocs();
+  if (window.CentipedeCarePlans && !state.carePlansMounted) {
+    state.carePlansMounted = true;
+    CentipedeCarePlans.mount($("care-plans"), {
+      supabaseUrl: CFG.supabaseUrl, supabaseKey: CFG.supabasePublishableKey, table: "care_plans",
+      clients: [{ code: "CP-0012", label: "Kayla Vaughn — Client #007 (working record CP-0012)" }],
+      user: state.user, lsKey: "peerdesk.careplans.v1"
+    });
+  }
   wireAppts();
   $("logout-btn").addEventListener("click", () => { try { CPPAuth.signOut(); } catch { location.reload(); } });
 }
