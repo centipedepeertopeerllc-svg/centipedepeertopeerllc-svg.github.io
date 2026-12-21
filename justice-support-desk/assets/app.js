@@ -435,6 +435,23 @@ function renderAdmin() {
   });
 }
 
+/* ---------------- Care plans (Dec 21, 2026 portal work order) ----------------
+   Peer-support care plans per matter, on the shared Centipede care-plan
+   module (EHR field set + client/staff signature block). This desk's own
+   record store is this device's database, so plans save through the same
+   path as the rest of the desk (localOnly) under their own key. */
+let carePlansMounted = false;
+function renderCarePlans() {
+  if (carePlansMounted || !window.CentipedeCarePlans) return;
+  carePlansMounted = true;
+  const db = dbGet();
+  CentipedeCarePlans.mount($("view-careplans"), {
+    localOnly: true,
+    clients: db.matters.map((m) => ({ code: m.id, label: (m.person || "Matter") + (m.caseNumber ? " — Case " + m.caseNumber : "") })),
+    user: state.user, lsKey: "justice.careplans.v1"
+  });
+}
+
 /* ---------------- Shell ---------------- */
 function wireView(root) {
   if (!root) return;
@@ -444,7 +461,7 @@ function wireView(root) {
 function showTab(tab) {
   state.tab = tab;
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === tab));
-  ["overview", "application", "matters", "calendar", "tasks", "contacts", "policies", "documents", "admin"].forEach((t) => { $("view-" + t).hidden = t !== tab; });
+  ["overview", "application", "matters", "calendar", "tasks", "contacts", "policies", "documents", "careplans", "admin"].forEach((t) => { $("view-" + t).hidden = t !== tab; });
   if (tab === "overview") renderOverview();
   if (tab === "application") renderApplication();
   if (tab === "matters") renderMatters();
@@ -453,6 +470,7 @@ function showTab(tab) {
   if (tab === "contacts") renderContacts();
   if (tab === "policies") renderPolicies();
   if (tab === "documents") renderDocuments();
+  if (tab === "careplans") renderCarePlans();
   if (tab === "admin") renderAdmin();
 }
 function enterApp() {
