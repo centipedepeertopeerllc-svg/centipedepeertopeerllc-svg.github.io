@@ -660,6 +660,8 @@ function planBodyHtml(p) {
     + "<h3>Objective</h3><blockquote class=\"note-text\">" + esc(p.objectives || "—") + "</blockquote>";
   if (p.frequency) h += '<p><strong>Support frequency:</strong> ' + esc(p.frequency) + "</p>";
   if (p.strengths) h += "<h3>Strengths &amp; supports</h3><blockquote class=\"note-text\">" + esc(p.strengths) + "</blockquote>";
+  h += "<p><strong>Client signature:</strong> " + (p.clientSignature ? esc(p.clientSignature) + " — signed " + fmtDate(p.clientSignedDate) : "<em>Not yet signed</em>")
+    + "<br><strong>Staff signature:</strong> " + (p.staffSignature ? esc(p.staffSignature) + " — signed " + fmtDate(p.staffSignedDate) : "<em>Not yet signed</em>") + "</p>";
   return h;
 }
 function planStepRow(s) {
@@ -701,6 +703,11 @@ function planForm(p) {
     + '<div class="grid2"><div><label>Review reminder</label><select id="pf-review-after">' + reviewOpts + '</select></div>'
     + '<div><label>Review date</label><input type="date" id="pf-review" value="' + esc(p.reviewDate || "") + '"></div>'
     + '<div><label>Status</label><select id="pf-status"><option value="Active"' + (p.status === "Active" || !p.status ? " selected" : "") + '>Active</option><option value="Completed"' + (p.status === "Completed" ? " selected" : "") + '>Completed</option></select></div></div>'
+    + '<h3>Signatures — typed full name is the signature on this record</h3>'
+    + '<div class="grid2"><div><label>Client signature (type full name)</label><input type="text" id="pf-csig" value="' + esc(p.clientSignature || "") + '"></div>'
+    + '<div><label>Client signature date</label><input type="date" id="pf-csig-date" value="' + esc(p.clientSignedDate || "") + '"></div></div>'
+    + '<div class="grid2"><div><label>Staff signature (type full name)</label><input type="text" id="pf-ssig" value="' + esc(p.staffSignature || "") + '"></div>'
+    + '<div><label>Staff signature date</label><input type="date" id="pf-ssig-date" value="' + esc(p.staffSignedDate || "") + '"></div></div>'
     + '<button type="submit" class="btn-navy">' + (p.id ? "Save changes" : "Add plan") + '</button> '
     + '<button type="button" class="btn-small" id="pf-cancel">Cancel</button></form>';
 }
@@ -729,6 +736,7 @@ function renderPlans() {
       else if (t === "basic") { rec.concern = $("pf-concern").value; rec.goals = $("pf-goals").value; rec.objectives = $("pf-objectives").value; rec.frequency = $("pf-frequency").value.trim(); rec.strengths = $("pf-strengths").value; }
       else { rec.concern = $("pf-a-concern").value; rec.goals = $("pf-a-goals").value; rec.frequency = $("pf-a-frequency").value.trim(); rec.strengths = $("pf-a-strengths").value; rec.steps = Array.from(root.querySelectorAll(".step-row")).map((row) => ({ step: row.querySelector(".ps-step").value.trim(), who: row.querySelector(".ps-who").value.trim(), byWhen: row.querySelector(".ps-when").value.trim() })).filter((s) => s.step || s.who || s.byWhen); }
       if (rec.reviewAfterDays && !rec.reviewDate) { const dt = new Date(); dt.setDate(dt.getDate() + rec.reviewAfterDays); rec.reviewDate = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
+      rec.clientSignature = $("pf-csig").value.trim(); rec.clientSignedDate = $("pf-csig-date").value; rec.staffSignature = $("pf-ssig").value.trim(); rec.staffSignedDate = $("pf-ssig-date").value;
       if (!rec.clientId) return;
       let actMsg;
       if (p) { Object.assign(d.plans.find((x) => x.id === p.id), rec); actMsg = "Edited support plan for " + clientName(rec.clientId); }

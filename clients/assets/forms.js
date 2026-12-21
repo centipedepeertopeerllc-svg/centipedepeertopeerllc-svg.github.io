@@ -559,6 +559,31 @@ window.CLIENT_FORMS = [
         { key: "ceo_approval_record", label: "CEO approval for Centipede payment (record approval here if Centipede is the payer; leave blank otherwise)", type: "textarea", rows: 2 }
       ]}
     ]
+  },
+  {
+    id: "peer-support-care-plan",
+    title: "Peer Support Care Plan",
+    source: "Built in the Client Dashboard at the CEO's direction (Dec 21, 2026 portal work order). The field set is the EHR Support Plan record — template, presenting concern, goals, objectives, steps, support frequency, strengths, review date — carried into signed client paperwork. Signed and dated by the client; printable for the State of California and insurers.",
+    sections: [
+      { heading: "1. Plan", note: "Non-clinical peer support only. Use the fields for the template chosen; leave the others blank.", fields: [
+        { key: "template", label: "Plan template", type: "radio", options: ["Simple", "Basic", "Advanced"] },
+        { key: "plan_text", label: "Plan — Simple template (the whole plan in one place)", type: "textarea", rows: 5 },
+        { key: "concern", label: "Presenting concern — Basic / Advanced", type: "textarea", rows: 3 },
+        { key: "goals", label: "Goals — Basic / Advanced", type: "textarea", rows: 3 },
+        { key: "objectives", label: "Objectives — Basic", type: "textarea", rows: 3 },
+        { key: "steps", label: "Steps — Advanced (one per line: step — who — by when)", type: "textarea", rows: 4 },
+        { key: "frequency", label: "Support frequency", type: "text" },
+        { key: "strengths", label: "Strengths & supports", type: "textarea", rows: 2 },
+        { key: "review_date", label: "Review date", type: "date" },
+        { key: "status", label: "Status", type: "radio", options: ["Active", "Completed"] }
+      ]},
+      { heading: "2. Signatures", note: "Every care plan is signed and dated by the client. Typed full name is the signature on this record (CPP-POL-2026-047).", fields: [
+        { key: "client_signature", label: "Client signature (type full name)", type: "signature", required: true },
+        { key: "client_signature_date", label: "Client signature date", type: "date", required: true },
+        { key: "staff_signature", label: "Staff signature (type full name)", type: "signature" },
+        { key: "staff_signature_date", label: "Staff signature date", type: "date" }
+      ]}
+    ]
   }
 ];
 

@@ -165,7 +165,14 @@ async function refreshRecords(quiet = false) {
   }
   renderBanner();
   renderClientList();
-  if (state.selectedClient) renderClientView();
+  if (state.selectedClient) {
+    try { renderClientView(); }
+    catch (err) {
+      console.error("Client view failed to render:", err);
+      const panel = $("main-panel");
+      if (panel) panel.innerHTML = '<p class="banner warn">This client\'s record could not be displayed just now. The record itself is saved — reload the page, and tell Jarvis if it happens again.</p>';
+    }
+  }
   renderQueue();
   if (!quiet) setStatus(state.records.length ? "" : "No records loaded yet.");
 }
@@ -246,7 +253,14 @@ function loadPaperworkAssets() {
   });
   Promise.all([add("assets/forms.js"), add("assets/pdfgen.js"), add("assets/signdocs.js")]).then(() => {
     renderClientList();
-    if (state.selectedClient) renderClientView();
+    if (state.selectedClient) {
+      try { renderClientView(); }
+      catch (err) {
+        console.error("Client view failed to render:", err);
+        const panel = $("main-panel");
+        if (panel) panel.innerHTML = '<p class="banner warn">This client\'s record could not be displayed just now. The record itself is saved — reload the page, and tell Jarvis if it happens again.</p>';
+      }
+    }
     if (typeof renderIntakes === "function") renderIntakes();
   });
 }

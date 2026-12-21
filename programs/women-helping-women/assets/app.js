@@ -256,7 +256,7 @@ function viewPlan(id) {
     ${planRow("Warning signs she names for herself", x.signs)}
     ${planRow("What helps when things get hard", x.coping)}
     ${planRow("Who to call — her safe contacts", x.calls)}
-    <h3>Program numbers</h3><blockquote>Centipede cell (209) 871-3939 · PREVAIL 24/7 crisis line (209) 465-4878 · San Joaquin County Access Line 1-888-468-9370 · 988 Suicide &amp; Crisis Lifeline (call or text 988) · Danger right now: 911</blockquote>
+    <h3>Program numbers</h3><blockquote>Centipede cell (209) 649-0928 · PREVAIL 24/7 crisis line (209) 465-4878 · San Joaquin County Access Line 1-888-468-9370 · 988 Suicide &amp; Crisis Lifeline (call or text 988) · Danger right now: 911</blockquote>
     ${planRow("Housing & health basics she is working on", x.basics)}
     ${planRow("Milestones she wants to mark", x.milestones)}
     ${planRow("Notes", x.notes)}
