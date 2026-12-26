@@ -122,3 +122,11 @@ legend { font-weight: bold; color: var(--navy); padding: 0 0.4rem; }
 .ootd-card .ootd-sub { display: block; font-size: 1.05rem; color: var(--ink); }
 .ootd-card .ootd-open { display: inline-block; margin-top: .7rem; background: var(--danger); color: #fff; border-radius: 8px; padding: .55rem 1.2rem; font-size: 1.05rem; font-weight: bold; }
 @media (prefers-reduced-motion: reduce) { .ootd-folder a.ootd-card { animation: none; } }
+
+/* Outreach Supplies (Dec 25, 2026) */
+.sup-table { border-collapse: collapse; margin: 0.5rem 0; }
+.sup-table th, .sup-table td { border: 1px solid var(--line); padding: 0.3rem 0.45rem; text-align: left; font-size: 0.9rem; }
+.sup-table input[type="number"] { width: 4.2rem; }
+.sup-table input[type="text"] { width: 11rem; }
+.sup-recipient { border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.6rem; margin-bottom: 0.45rem; background: #fffdf7; }
+.sup-recipient input[type="number"] { width: 4.2rem; }

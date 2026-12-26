@@ -93,6 +93,74 @@ function wireAppts() {
   drawAppts();
 }
 
+/* ---------------- Outreach Supplies (local mode) ----------------
+   Levi's direction, Dec 25, 2026: an area on this desk to log outreach
+   runs — the supplies taken out and handed out (jackets, food, blankets,
+   toothbrushes, hygiene items, and the other main outreach supplies),
+   who received items by name, and the counts, for funding. Local mode,
+   same as the rest of this desk: saved in this browser only until the
+   Portal database is live. */
+const SUP_KEY = "cpp.peerdesk.supplies.v1";
+const supGet = () => { try { return JSON.parse(localStorage.getItem(SUP_KEY)) || []; } catch { return []; } };
+const supSet = (v) => localStorage.setItem(SUP_KEY, JSON.stringify(v));
+const SUP_ITEMS = ["Jackets", "Food", "Blankets", "Toothbrushes", "Hygiene items (soap, toothpaste, deodorant, wipes)", "Socks", "Water"];
+function buildSuppliesForm() {
+  const rows = SUP_ITEMS.map((n) =>
+    `<tr><td>${esc(n)}</td><td><input type="number" min="0" value="0" class="sup-taken" data-item="${esc(n)}"></td><td><input type="number" min="0" value="0" class="sup-out" data-item="${esc(n)}"></td><td><input type="number" min="0" value="0" class="sup-back" data-item="${esc(n)}"></td></tr>`).join("");
+  $("sup-items").innerHTML = `<table class="sup-table"><thead><tr><th>Item</th><th>Taken out</th><th>Handed out</th><th>Returned</th></tr></thead><tbody>${rows}<tr><td><input type="text" id="sup-other-name" placeholder="Other item (name it)"></td><td><input type="number" min="0" value="0" id="sup-other-taken"></td><td><input type="number" min="0" value="0" id="sup-other-out"></td><td><input type="number" min="0" value="0" id="sup-other-back"></td></tr></tbody></table>`;
+  addRecipientRow();
+}
+function addRecipientRow() {
+  const div = document.createElement("div");
+  div.className = "sup-recipient";
+  div.innerHTML = `<label>Name <input type="text" class="sup-r-name"></label> <label>What they received <input type="text" class="sup-r-items"></label> <label>How many items <input type="number" min="0" value="1" class="sup-r-qty"></label> <button type="button" class="btn-small sup-r-del">Remove person</button>`;
+  div.querySelector(".sup-r-del").addEventListener("click", () => div.remove());
+  $("sup-recipients").appendChild(div);
+}
+function drawSupplies() {
+  const items = supGet();
+  $("supplies-list").innerHTML = items.length ? items.map((x) => {
+    const handedOut = (x.items || []).reduce((s, i) => s + (Number(i.out) || 0), 0);
+    const itemLines = (x.items || []).map((i) => `${esc(i.name)} — taken ${i.taken || 0}, handed out ${i.out || 0}, returned ${i.back || 0}`).join("<br>");
+    const recLines = (x.recipients || []).map((r) => `${esc(r.name)} — ${esc(r.items)} (${r.qty || 0})`).join("<br>");
+    return `<li><span class="badge badge-appt">Outreach Run</span><span class="appt-when">${esc(fmtDay(x.date))}</span> — ${esc(x.location)}<br><strong>People served: ${(x.recipients || []).length} · Items handed out: ${handedOut}</strong>${itemLines ? `<br>${itemLines}` : ""}${recLines ? `<br><span class="hint">Given to:</span><br>${recLines}` : ""}${x.notes ? `<br>Notes: ${esc(x.notes)}` : ""}<br><span class="hint">(entered by ${esc(x.by || "")})</span><div class="appt-actions"><button type="button" class="btn-small" data-sdel="${esc(x.id)}">Remove</button></div></li>`;
+  }).join("") : '<li class="hint">No outreach runs logged yet.</li>';
+  document.querySelectorAll("[data-sdel]").forEach((b) => b.addEventListener("click", () => { supSet(supGet().filter((x) => x.id !== b.dataset.sdel)); drawSupplies(); }));
+}
+function wireSupplies() {
+  buildSuppliesForm();
+  $("sup-add-recipient").addEventListener("click", addRecipientRow);
+  $("supplies-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const date = $("sup-date").value, location = $("sup-location").value.trim();
+    if (!date || !location) { $("sup-msg").textContent = "A date and a location / area are required."; return; }
+    const num = (el) => Math.max(0, parseInt(el.value, 10) || 0);
+    const items = [];
+    document.querySelectorAll(".sup-taken").forEach((t) => {
+      const name = t.dataset.item;
+      const out = num(document.querySelector(`.sup-out[data-item="${CSS.escape(name)}"]`));
+      const taken = num(t), back = num(document.querySelector(`.sup-back[data-item="${CSS.escape(name)}"]`));
+      if (taken || out || back) items.push({ name, taken, out, back });
+    });
+    const otherName = $("sup-other-name").value.trim();
+    if (otherName) items.push({ name: otherName, taken: num($("sup-other-taken")), out: num($("sup-other-out")), back: num($("sup-other-back")) });
+    const recipients = [];
+    document.querySelectorAll(".sup-recipient").forEach((row) => {
+      const name = row.querySelector(".sup-r-name").value.trim();
+      if (!name) return;
+      recipients.push({ name, items: row.querySelector(".sup-r-items").value.trim(), qty: Math.max(0, parseInt(row.querySelector(".sup-r-qty").value, 10) || 0) });
+    });
+    const all = supGet();
+    all.unshift({ id: "SUP-" + Date.now(), date, location, items, recipients, notes: $("sup-notes").value.trim(), by: state.user.name });
+    supSet(all);
+    e.target.reset();
+    buildSuppliesForm();
+    drawSupplies();
+    $("sup-msg").textContent = "Outreach run saved — it is in the list above.";
+  });
+  drawSupplies();
+}
+
 /* ---------------- enter ---------------- */
 function enterApp() {
   $("login-screen").hidden = true;
@@ -111,6 +179,7 @@ function enterApp() {
     });
   }
   wireAppts();
+  wireSupplies();
   $("logout-btn").addEventListener("click", () => { try { CPPAuth.signOut(); } catch { location.reload(); } });
 }
 

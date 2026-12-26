@@ -129,6 +129,21 @@
       <ul id="doc-list" class="note-list"></ul>
       <h2>Care Plans</h2>
       <div id="care-plans"></div>
+      <h2>Outreach Supplies</h2>
+      <p class="hint">Log each outreach run: what the team takes out, what is handed out, what comes back, and who received items — names and counts, for the funding count. Saved on this device in local mode, the same way the rest of this desk saves.</p>
+      <ul id="supplies-list" class="note-list"></ul>
+      <form id="supplies-form" class="appt-form">
+        <label>Date <span class="req">*</span><input id="sup-date" type="date"></label>
+        <label>Location / area <span class="req">*</span><input id="sup-location" type="text"></label>
+        <div id="sup-items"></div>
+        <h3>Given to — who received items</h3>
+        <p class="hint">One row per person: their name, what they received, and how many items. The entry totals the people served and the items handed out for the funding count.</p>
+        <div id="sup-recipients"></div>
+        <p><button type="button" id="sup-add-recipient" class="btn-small">Add a person</button></p>
+        <label>Notes <input id="sup-notes" type="text"></label>
+        <p><button type="submit" id="sup-submit">Save outreach run</button>
+        <span id="sup-msg" class="hint" role="status"></span></p>
+      </form>
     </section>
   </main>
 
