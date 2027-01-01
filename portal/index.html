@@ -284,7 +284,7 @@ body>*:not(.seal-wall){position:relative;z-index:1}
       </form>
       <div class="cal-block">
         <div class="cal-band">Client Appointments</div>
-        <p class="hint">Book a client appointment: it appears on the shared calendar with a gold "Client Appointment" label and the client's name, here and in that program's own dashboard. Any appointment can be changed or deleted at any time with its Edit button. This calendar is a scheduling and record tool only \u2014 it does not notify anyone. "Text this appointment" opens your own Messages app, addressed to the company cell (209) 649-0928, with the one appointment written out for you to review and send yourself. Staff assignments are still given by email or text, never by calendar alone.</p>
+        <p class="hint">Book a client appointment: it appears on the shared calendar with a gold "Client Appointment" label and the client's name, here and in that program's own dashboard. Any appointment can be changed or deleted at any time with its Edit button. This calendar is a scheduling and record tool only \u2014 it does not notify anyone. "Text this appointment" opens your own Messages app, addressed to the company cell (209) 701-9464, with the one appointment written out for you to review and send yourself. Staff assignments are still given by email or text, never by calendar alone.</p>
         <form id="appt-form" class="appt-form">
           <label>Client name <span class="req">*</span> <input id="appt-client" type="text" required></label>
           <label>Program <select id="appt-program"></select></label>
@@ -319,6 +319,11 @@ body>*:not(.seal-wall){position:relative;z-index:1}
         </form>
         <ul id="req-list" class="note-list"></ul>
         <p id="req-count" class="hint"></p>
+      </div>
+      <div class="cal-block" id="outlook-cal-block">
+        <div class="cal-band">Company Outlook Calendar</div>
+        <p class="hint">The company's Microsoft 365 / Outlook calendar, shown here read-only (Stage One). It sits alongside the client appointment books above — those books stay on this calendar exactly as before, and appointments entered on this page still appear in the shared list above. Nothing in this view changes Outlook, and nothing entered in the Portal is sent to Outlook.</p>
+        <div id="outlook-cal-body"></div>
       </div>
     </section>
 
