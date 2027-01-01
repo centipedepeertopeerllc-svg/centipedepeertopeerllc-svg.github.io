@@ -39,7 +39,7 @@ function smsHref(x) {
   lines.push("Program: " + (x.program || ""));
   if (x.staff) lines.push("Staff: " + x.staff);
   if (x.location) lines.push("Location: " + x.location);
-  return "sms:2098713939?&body=" + encodeURIComponent(lines.join("\n"));
+  return "sms:2097019464?&body=" + encodeURIComponent(lines.join("\n"));
 }
 let editApptId = null;
 function setApptEditUI(on) {

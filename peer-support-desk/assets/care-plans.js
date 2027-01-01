@@ -164,7 +164,7 @@ window.CentipedeCarePlans = (function () {
       if (!w) { setStatus("Pop-up blocked — allow pop-ups to print."); return; }
       w.document.write("<!DOCTYPE html><html><head><title>Peer Support Care Plan — " + esc(r.client_name || r.client_code) + "</title>"
         + "<style>body{font-family:Georgia,serif;color:#1d2733;margin:2rem}h1{color:#10243e;font-size:1.3rem}h4{color:#10243e;margin:.8rem 0 .3rem}blockquote{border-left:3px solid #dfc166;margin:.3rem 0 .8rem;padding:.2rem .8rem}table{border-collapse:collapse}td,th{border:1px solid #d8d2c0;padding:.3rem .6rem;text-align:left}.head{border-bottom:4px solid #dfc166;padding-bottom:.6rem;margin-bottom:1rem}.sig{margin-top:2rem;border-top:1px solid #d8d2c0;padding-top:.8rem}</style></head><body>"
-        + "<div class=\"head\"><strong>Centipede Peer to Peer, LLC</strong> · (209) 649-0928 · www.centipedepeertopeer.llc<br>717 E. Longview Ave., Stockton, CA 95207 · LIC: 0714781</div>"
+        + "<div class=\"head\"><strong>Centipede Peer to Peer, LLC</strong> · (209) 701-9464 · www.centipedepeertopeer.llc<br>717 E. Longview Ave., Stockton, CA 95207 · LIC: 0714781</div>"
         + "<h1>Peer Support Care Plan — " + esc(r.client_name || r.client_code) + "</h1>"
         + "<p>Client code: " + esc(r.client_code) + " · Plan entered by " + esc(r.author) + " · " + esc(fmtDT(r.created_at)) + " · Source: dashboard entry (author + timestamp on the record)</p>"
         + planBody(p)

@@ -177,7 +177,7 @@ function printReferral(id) {
   const r = state.records.find((x) => x.id === id); if (!r) return;
   const w = window.open("", "_blank"); if (!w) { setStatus("Pop-up blocked — allow pop-ups to print."); return; }
   w.document.write("<!DOCTYPE html><html><head><title>Housing Navigation Referral</title><style>body{font-family:Georgia,serif;color:#1d2733;margin:2rem;white-space:pre-wrap}.head{border-bottom:4px solid #dfc166;padding-bottom:.6rem;margin-bottom:1rem;white-space:normal}</style></head><body>"
-    + "<div class=\"head\"><strong>Centipede Peer to Peer, LLC</strong> · (209) 649-0928 · www.centipedepeertopeer.llc<br>717 E. Longview Ave., Stockton, CA 95207 · LIC: 0714781</div>"
+    + "<div class=\"head\"><strong>Centipede Peer to Peer, LLC</strong> · (209) 701-9464 · www.centipedepeertopeer.llc<br>717 E. Longview Ave., Stockton, CA 95207 · LIC: 0714781</div>"
     + esc(referralText(r)) + "</body></html>");
   w.document.close(); w.focus(); w.print();
 }

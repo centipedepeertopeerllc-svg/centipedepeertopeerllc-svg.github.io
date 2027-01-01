@@ -35,7 +35,7 @@ function renderCalendar() {
     lines.push("Program: " + (x.program || ""));
     if (x.staff) lines.push("Staff: " + x.staff);
     if (x.location) lines.push("Location: " + x.location);
-    return "sms:2098713939?&body=" + encodeURIComponent(lines.join("\n"));
+    return "sms:2097019464?&body=" + encodeURIComponent(lines.join("\n"));
   };
   let editCalId = null, editApptId = null;
   const setEditUI = (form, on, submitId, cancelId, delId, addLabel) => {
@@ -161,6 +161,38 @@ function renderRequests() {
   draw();
 }
 
+/* -------- company Outlook calendar — Stage One display (read-only) --------
+   Shows the company's published Microsoft 365 / Outlook calendar inside the
+   shared calendar section, ALONGSIDE — never instead of — the client
+   appointment books above. This code never reads or writes the calendar
+   store (cpp.portal.cal.v1); client appointments render exactly as before.
+   The links live in ONE place: OUTLOOK_CALENDAR_VIEW_URL and
+   OUTLOOK_CALENDAR_ICS_URL in assets/config.js. Empty = not connected yet. */
+function renderOutlookCalendar() {
+  const body = $("outlook-cal-body");
+  if (!body) return;
+  const viewUrl = ((CFG && CFG.OUTLOOK_CALENDAR_VIEW_URL) || "").trim();
+  const icsUrl = ((CFG && CFG.OUTLOOK_CALENDAR_ICS_URL) || "").trim();
+  if (!viewUrl) {
+    body.innerHTML = '<p class="hint">Company Outlook calendar not connected yet.' + (icsUrl ? " The calendar feed address is on file; the in-page view connects when the published view link is added next to it in the Portal configuration." : "") + "</p>";
+    return;
+  }
+  body.innerHTML = "";
+  const frame = document.createElement("iframe");
+  frame.src = viewUrl;
+  frame.title = "Company Outlook Calendar (read-only)";
+  frame.loading = "lazy";
+  frame.style.cssText = "width:100%;height:600px;border:1px solid #ccc;border-radius:8px;background:#fff;";
+  body.appendChild(frame);
+  const p = document.createElement("p");
+  p.className = "hint";
+  const a = document.createElement("a");
+  a.href = viewUrl; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open the company Outlook calendar in its own tab";
+  p.appendChild(a);
+  p.appendChild(document.createTextNode(" \u2014 the full Outlook view, still read-only from here."));
+  body.appendChild(p);
+}
+
 function enterApp() {
   $("login-screen").hidden = true;
   $("app").hidden = false;
@@ -181,6 +213,7 @@ function enterApp() {
      </a>`).join("");
   renderCalendar();
   renderRequests();
+  renderOutlookCalendar();
   if (window.CPPBoard) CPPBoard.render(state.user);
   if (window.CPPITBulletin) CPPITBulletin.render(state.user);
   $("logout-btn").addEventListener("click", () => { try { CPPAuth.signOut(); } catch { location.reload(); } });
