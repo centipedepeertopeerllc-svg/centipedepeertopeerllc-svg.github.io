@@ -8,6 +8,18 @@
 // identical across the Client, Banking, and HR dashboards on Nov 18, 2026).
 // Only SHA-256 hashes of the one-time temporary passwords are stored here.
 window.PORTAL_CONFIG = {
+  /* COMPANY OUTLOOK CALENDAR — Stage One, display only (CEO-directed Jan 1, 2027).
+     The shared calendar on this page can DISPLAY the company's Microsoft 365 /
+     Outlook calendar, read-only, once the published-calendar links from
+     Outlook are pasted here. THIS IS THE ONLY PLACE THE LINKS GO.
+     In Outlook on the web: Settings → Calendar → Shared calendars →
+     "Publish a calendar" — copy the HTML link into OUTLOOK_CALENDAR_VIEW_URL
+     and the ICS link into OUTLOOK_CALENDAR_ICS_URL. While they are empty (""),
+     the Portal shows "Company Outlook calendar not connected yet." in that
+     section. Display only: nothing entered in the Portal is sent to Outlook,
+     and the client appointment books on the page are unchanged. */
+  OUTLOOK_CALENDAR_VIEW_URL: "",
+  OUTLOOK_CALENDAR_ICS_URL: "",
   users: [
     { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "9b69b8fab6bf2bb93ec0ab59eefbab38487a42c9560a9ca194aec3516e1cae90" },
     { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "a9a059871e303f237b2a318c03935adb3667a9232910c055bcfec3684df824e6" },
