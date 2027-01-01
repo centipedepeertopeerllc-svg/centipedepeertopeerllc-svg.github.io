@@ -301,7 +301,7 @@
      password-only treatment, on every dashboard, so he and the CEO
      sign in the same way. No other user is changed. */
   function passwordOnlyUser(user) {
-    return !!user && (user.username === "levi.spears" || user.username === "levi.recovery" || user.username === "tom.clark");
+    return !!user && (user.username === "levi.spears" || user.username === "levi.recovery" || user.username === "tom.clark" || user.username === "tom.recovery");
   }
   function afterPassword(user) {
     if (user.mustChangePassword) { showStep("change"); return; }
@@ -430,10 +430,10 @@
     // deliberately does NOT bump this suffix — existing device stores,
     // and the own passwords people already set on them, carry over.
     CTX = {
-      storeKey: opts.storeKey + ".r16",
+      storeKey: opts.storeKey + ".r17",
       sessionKey: opts.sessionKey,
       onSignIn: opts.onSignIn,
-      store: loadStore(opts.storeKey + ".r16", opts.seedUsers),
+      store: loadStore(opts.storeKey + ".r17", opts.seedUsers),
       step: "login",
       pending: null,
       pendingSecret: null
