@@ -25,7 +25,7 @@ window.HR_CONFIG = {
     { username: "junior.spears", name: "Levi Spears (Junior)", role: "Field Team Member", admin: false, employeeId: 2002, seeAll: false, tempPasswordSha256: "a02779717669dfed5e5c60c5f530472055f1babdfb1726b1d64d4b9611bee740" },
     { username: "monica.frishkorn", name: "Monica Frishkorn-Wellner", role: "Board Director", admin: false, employeeId: 2003, seeAll: false, tempPasswordSha256: "ff68bdd6f13c9d916e42b923a59f2a286327f8a9f18cb9ebdf9ee3ba59ef0763" },
     { username: "jeremy.hughes", name: "Jeremy Hughes", role: "Board Member", admin: false, employeeId: 2004, seeAll: false, tempPasswordSha256: "30d7dc38f88e2c8c9b926f2c6593d77763fa5a5d2512e8a0116b324c50028f19" },
-    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "f5c9658173f00c417fca10ab843063c3346afd8c99e858ac525430cbf9356ca3" },
+    { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator — Officer of the Day", admin: true, tempPasswordSha256: "cac0d0bab6c832ca1d0028d3945c4a68904678b0e7ca2065f4a1be1da2e22e18" },
     { username: "tom.recovery", name: "Thomas Leo Clark III (Recovery)", role: "Peer Support Administrator — Officer of the Day — Recovery Login", admin: true, tempPasswordSha256: "945446edd6dbefd7c236601e831edbe035d74bd1268c8d84143b3a1a4eef2805" },
   ],
 
