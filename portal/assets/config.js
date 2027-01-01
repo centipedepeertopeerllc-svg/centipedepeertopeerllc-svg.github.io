@@ -30,7 +30,7 @@ window.PORTAL_CONFIG = {
     { username: "junior.spears", name: "Levi Spears (Junior)", role: "Field Team Member", admin: false, tempPasswordSha256: "a02779717669dfed5e5c60c5f530472055f1babdfb1726b1d64d4b9611bee740" },
     { username: "monica.frishkorn", name: "Monica Frishkorn-Wellner", role: "Board Director", admin: false, tempPasswordSha256: "ff68bdd6f13c9d916e42b923a59f2a286327f8a9f18cb9ebdf9ee3ba59ef0763" },
     { username: "jeremy.hughes", name: "Jeremy Hughes", role: "Board Member", admin: false, tempPasswordSha256: "30d7dc38f88e2c8c9b926f2c6593d77763fa5a5d2512e8a0116b324c50028f19" },
-    { username: "amanda.spears", name: "Amanda Spears", role: "Women Helping Women — Program Lead", admin: false, tempPasswordSha256: "1c075cd105abd78961c5f1adde884a71b7ec5106e629d9775459587ca5668c1c" }
+    { username: "amanda.spears", name: "Amanda Spears", role: "Women Helping Women — Program Lead", admin: false, tempPasswordSha256: "d9fb76e61b16b5a6cbd6190f0f265ff74cb34f84dee5c6e27564dedf10b18584" }
   ],
   tiles: [
     { name: "Company Website", url: "https://centipedepeertopeerllc-svg.github.io/", note: "Our public website — the only website address we use." },

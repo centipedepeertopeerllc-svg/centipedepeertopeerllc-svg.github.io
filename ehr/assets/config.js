@@ -16,6 +16,7 @@
 window.EHR_CONFIG = {
   users: [
     { username: "levi.spears", name: "Levi Allen Spears", role: "Chief Executive Officer", admin: true, tempPasswordSha256: "9b69b8fab6bf2bb93ec0ab59eefbab38487a42c9560a9ca194aec3516e1cae90" },
+    { username: "amanda.spears", name: "Amanda Spears", role: "Women Helping Women \u2014 Program Lead", admin: false, tempPasswordSha256: "d9fb76e61b16b5a6cbd6190f0f265ff74cb34f84dee5c6e27564dedf10b18584" },
     { username: "levi.recovery", name: "Levi Allen Spears (Recovery)", role: "Chief Executive Officer — Recovery Login", admin: true, tempPasswordSha256: "a9a059871e303f237b2a318c03935adb3667a9232910c055bcfec3684df824e6" },
     { username: "tom.clark", name: "Thomas Leo Clark III", role: "Peer Support Administrator", admin: true, tempPasswordSha256: "cac0d0bab6c832ca1d0028d3945c4a68904678b0e7ca2065f4a1be1da2e22e18" },
     { username: "tom.recovery", name: "Thomas Leo Clark III (Recovery)", role: "Peer Support Administrator — Recovery Login", admin: false, tempPasswordSha256: "945446edd6dbefd7c236601e831edbe035d74bd1268c8d84143b3a1a4eef2805" },

@@ -12,6 +12,6 @@ window.PROGRAM_CONFIG = {
     { username: "junior.spears", name: "Levi Spears (Junior)", role: "Field Team Member", admin: false, tempPasswordSha256: "a02779717669dfed5e5c60c5f530472055f1babdfb1726b1d64d4b9611bee740" },
     { username: "monica.frishkorn", name: "Monica Frishkorn-Wellner", role: "Board Director", admin: false, tempPasswordSha256: "ff68bdd6f13c9d916e42b923a59f2a286327f8a9f18cb9ebdf9ee3ba59ef0763" },
     { username: "jeremy.hughes", name: "Jeremy Hughes", role: "Board Member", admin: false, tempPasswordSha256: "cde74b40b31a6d2da4fa5e54dccfdc2ddeaa6b4d0c3fcfc1ba5fa8f7d6e1b3f3a" },
-    { username: "amanda.spears", name: "Amanda Spears", role: "Women Helping Women — Program Lead", admin: false, tempPasswordSha256: "1c075cd105abd78961c5f1adde884a71b7ec5106e629d9775459587ca5668c1c" }
+    { username: "amanda.spears", name: "Amanda Spears", role: "Women Helping Women — Program Lead", admin: false, tempPasswordSha256: "d9fb76e61b16b5a6cbd6190f0f265ff74cb34f84dee5c6e27564dedf10b18584" }
   ]
 };
